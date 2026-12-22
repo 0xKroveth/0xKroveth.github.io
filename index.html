@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>0xKroveth sistema</title>
-<meta name="claude:search" content="Portfolio de un pentester presentado como un sistema operativo hacker retro con monitor CRT rojo sangre. Escritorio con iconos, ventanas que se arrastran, barra de tareas, reloj y una terminal con comandos como neofetch y open. Se abren herramientas propias, write-ups de Hack The Box, reportes, certificaciones, método y contacto. Tres acabados de color: rojo sangre, rubí y ceniza. Estética de terminal vintage, escritorio de hacker, CRT.">
-<meta name="description" content="Portfolio de 0xKroveth, pentester e investigador de seguridad: herramientas propias, write-ups de Hack The Box y contacto, presentado como un escritorio de sistema operativo hacker.">
+<meta name="claude:search" content="Portfolio de un pentester presentado como un sistema operativo hacker retro con monitor CRT rojo sangre. Escritorio con iconos, ventanas que se arrastran, barra de tareas, reloj y una terminal con comandos como neofetch y open. Se abren herramientas propias, logros, certificaciones, método y contacto. Tiene también una vista rápida en una página normal. Tres acabados de color: rojo sangre, rubí y ceniza. Estética de terminal vintage, escritorio de hacker, CRT.">
+<meta name="description" content="Portfolio de 0xKroveth, pentester e investigador de seguridad: herramientas propias, logros en Hack The Box y contacto, presentado como un escritorio de sistema operativo hacker.">
 <meta name="theme-color" content="#090406">
 <link rel="canonical" href="https://0xkroveth.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23090406'/%3E%3Cpath d='M7 10l7 6-7 6M17 23h9' fill='none' stroke='%23ff2e3f' stroke-width='3'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="0xKroveth · Pentester e investigador de seguridad">
-<meta property="og:description" content="Herramientas propias, write-ups y contacto en un escritorio hacker interactivo.">
+<meta property="og:description" content="Top 3 Chile en Hack The Box. Herramientas propias, logros y contacto en un escritorio hacker interactivo.">
 <meta property="og:url" content="https://0xkroveth.github.io/">
 <meta property="og:image" content="https://0xkroveth.github.io/og.png">
 <meta property="og:image:width" content="1200">
@@ -22,11 +22,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=VT323&display=swap">
+<script>document.documentElement.className = 'js' + (location.hash === '#vista-rapida' ? ' simple' : '');</script>
 <style>
 /* layout: escritorio a pantalla completa, barra de menú arriba, barra de tareas abajo, ventanas arrastrables; fósforo único por tema */
-:root{--bg:#090406;--panel:#10080b;--fg:#ff2e3f;--dim:#c4616b;--rgb:255,46,63;--hot:#ffd9d9;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;--vt:"VT323","JetBrains Mono",monospace;color-scheme:dark}
-:root[data-ph=rubi]{--bg:#0a0409;--panel:#12070f;--fg:#ff4d8d;--dim:#c76a92;--rgb:255,77,141;--hot:#ffe0ec}
-:root[data-ph=ceniza]{--bg:#070506;--panel:#0e0b0c;--fg:#f2e4e4;--dim:#9b8a8c;--rgb:242,228,228;--hot:#ff2e3f}
+:root{--bg:#090406;--panel:#10080b;--fg:#ff2e3f;--dim:#c4616b;--rgb:255,46,63;--hot:#ffd9d9;--txt:#ffd9d9;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;--vt:"VT323","JetBrains Mono",monospace;color-scheme:dark}
+:root[data-ph=rubi]{--bg:#0a0409;--panel:#12070f;--fg:#ff4d8d;--dim:#c76a92;--rgb:255,77,141;--hot:#ffe0ec;--txt:#ffe0ec}
+:root[data-ph=ceniza]{--bg:#070506;--panel:#0e0b0c;--fg:#f2e4e4;--dim:#9b8a8c;--rgb:242,228,228;--hot:#ff2e3f;--txt:#f2e4e4}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--fg);font:14px/1.6 var(--mono);overflow:hidden}
@@ -35,6 +36,7 @@ button{font:inherit;color:inherit}
 :focus-visible{outline:2px dashed var(--fg);outline-offset:2px}
 .bar{position:fixed;left:0;right:0;z-index:60;display:flex;align-items:center;gap:16px;padding:0 14px;background:rgba(var(--rgb),.07);border:solid rgba(var(--rgb),.35);backdrop-filter:blur(4px)}
 .top{top:0;height:36px;border-width:0 0 1px;font-size:13px}
+.top>*{white-space:nowrap;flex:none}
 .top b{font:400 22px/1 var(--vt);letter-spacing:.06em;text-shadow:0 0 10px rgba(var(--rgb),.7)}
 .top .sp{margin-left:auto}
 .top .dim{color:var(--dim)}
@@ -117,18 +119,72 @@ td{padding:9px 10px 9px 0;border-bottom:1px dashed rgba(var(--rgb),.25);vertical
  .win{left:0!important;top:0!important;width:100%!important;height:100%!important;resize:none!important}
  .icons{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);grid-template-rows:none;grid-auto-columns:auto;right:14px;bottom:auto}
  .split{grid-template-columns:minmax(0,1fr);height:auto}.split .l{border-right:0;border-bottom:1px solid rgba(var(--rgb),.3);padding:0 0 10px;margin-bottom:12px}.split .r{padding-left:0}
- .top .hide{display:none}.ph span{display:none}
+ .top{gap:12px}.top .hide,.top .live{display:none}.top #quick{margin-left:auto}.ph span{display:none}
 }
 @media (prefers-reduced-motion:reduce){.crt,.live i,.hero .cur{animation:none}}
 @media (min-width:761px){.win{resize:both;overflow:hidden}}
+.wins{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.wins li{border:1px solid rgba(var(--rgb),.5);background:rgba(var(--rgb),.08);padding:8px 10px;font-size:12px;line-height:1.35;color:var(--txt)}
+.wins b{display:block;font:400 24px/1 var(--vt);color:var(--fg);letter-spacing:.03em}
+.plain{max-width:760px;margin:0 auto;padding:32px 20px 72px;font-size:16px;line-height:1.65;color:var(--txt)}
+.plain h1{font:400 clamp(56px,12vw,92px)/.95 var(--vt);color:var(--fg);margin:28px 0 10px;outline:none}
+.plain h2{font:400 34px/1 var(--vt);color:var(--fg);margin:44px 0 12px;padding-bottom:8px;border-bottom:1px solid rgba(var(--rgb),.45)}
+.plain h3{font:400 26px/1 var(--vt);color:var(--fg);margin:0}
+.plain p{margin:0 0 14px}
+.plain a{text-underline-offset:3px}
+.plain a:not(.btn):hover{color:var(--fg)}
+.pt{padding:16px 0;border-bottom:1px dashed rgba(var(--rgb),.35)}
+.pt p{margin:4px 0 8px}
+.pt .k{color:var(--dim);font-size:14px}
+.plain ol{padding-left:24px;margin:0}
+.plain li{margin-bottom:8px}
+.plain .wins li{margin:0;font-size:14px}
+html.js:not(.simple) .plain,html:not(.js) .js-only{display:none}
+html.simple :is(.bar,.desk,.crt,.boot),html:not(.js) :is(.bar,.desk,.crt,.boot){display:none}
+html.simple body,html:not(.js) body{overflow:auto;height:auto}
+@media (max-width:480px){.wins{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
-<noscript><div style="padding:60px 24px;max-width:60ch;margin:auto;font:16px/1.6 monospace;color:#ff2e3f"><h1>0xKroveth</h1><p>Pentester e investigador de seguridad. Esta web es un escritorio interactivo y necesita JavaScript.</p><p><a style="color:#ffd9d9" href="https://github.com/0xKroveth">github.com/0xKroveth</a></p></div></noscript>
+<main class="plain" id="plain">
+  <p><a class="btn js-only" href="#leeme">abrir el escritorio interactivo</a></p>
+  <h1 tabindex="-1" id="plain-h">0xKroveth</h1>
+  <p>Pentester e investigador de seguridad. Encuentro, explico y ayudo a cerrar vulnerabilidades.</p>
+  <ul class="wins" aria-label="Logros"><li><b>Top 3 Chile</b>Hack The Box</li><li><b>Mythical</b>Pro Lab completado</li><li><b>Puppet</b>Pro Lab completado</li></ul>
+
+  <h2>Sobre mí</h2>
+  <p>Enfocado en seguridad ofensiva: auditoría de aplicaciones y redes, OSINT y automatización de herramientas de seguridad. Me estoy formando en Red Team y explotación. Trabajo en Arch Linux.</p>
+
+  <h2>Herramientas</h2>
+  <article class="pt" data-repo="vulnhawk" data-lang="Python"><h3>VulnHawk</h3><p class="k">web · escáner CLI</p><p class="d">Escáner web de un solo archivo con 13 checks: SQLi ciega, XSS, SSTI, CORS y más.</p><a href="https://github.com/0xKroveth/vulnhawk">Código de VulnHawk</a></article>
+  <article class="pt" data-repo="fuzzhawk" data-lang="Python"><h3>FuzzHawk</h3><p class="k">web · fuzzing</p><p class="d">Fuzzer asyncio con marcador FUZZ, calibración de soft-404 y cliente HTTP propio.</p><a href="https://github.com/0xKroveth/fuzzhawk">Código de FuzzHawk</a></article>
+  <article class="pt" data-repo="reconhawk" data-lang="Python"><h3>ReconHawk</h3><p class="k">osint · dns</p><p class="d">Recon DNS con resolver propio, WHOIS con referral y subdominios por crt.sh y fuerza bruta.</p><a href="https://github.com/0xKroveth/reconhawk">Código de ReconHawk</a></article>
+  <article class="pt" data-repo="nethawk" data-lang="Python"><h3>NetHawk</h3><p class="k">red · recon</p><p class="d">Escáner de red asyncio: rangos CIDR, puertos concurrentes y fingerprint por banner.</p><a href="https://github.com/0xKroveth/nethawk">Código de NetHawk</a></article>
+  <article class="pt" data-repo="honeyhawk" data-lang="Python"><h3>HoneyHawk</h3><p class="k">blue team · señuelo</p><p class="d">Honeypot defensivo con dashboard en vivo que registra y clasifica ataques.</p><a href="https://github.com/0xKroveth/honeyhawk">Código de HoneyHawk</a></article>
+  <article class="pt" data-repo="loghawk" data-lang="Python"><h3>LogHawk</h3><p class="k">blue team · siem</p><p class="d">Analizador de logs tipo mini-SIEM: parsers de auth y web, detectores y dashboard.</p><a href="https://github.com/0xKroveth/loghawk">Código de LogHawk</a></article>
+  <article class="pt" data-repo="keyhawk" data-lang="Rust"><h3>KeyHawk</h3><p class="k">osint · secretos</p><p class="d">Cazador rápido de secretos filtrados en GitHub: detección por entropía, verificación de claves en solo lectura e informes SARIF y HTML.</p><a href="https://github.com/0xKroveth/keyhawk">Código de KeyHawk</a></article>
+  <article class="pt" data-repo="shieldhawk" data-lang="Python"><h3>ShieldHawk</h3><p class="k">blue team · ips</p><p class="d">IPS de host para Linux, Windows y macOS: bloquea ataques, mata malware y aísla el equipo ante ransomware. Sin dependencias.</p><a href="https://github.com/0xKroveth/shieldhawk">Código de ShieldHawk</a></article>
+
+  <h2>Certificaciones</h2>
+  <p>Pro Lab Mythical y Pro Lab Puppet, de Hack The Box, verificados en noviembre de 2026. <a href="https://profile.hackthebox.com/profile/01a166a1-2c68-7107-854b-708c5a07840f">Ver perfil de Hack The Box</a></p>
+
+  <h2>Método</h2>
+  <ol>
+    <li><b>Reconocimiento.</b> Dominios, subdominios, rangos y servicios expuestos antes de tocar nada.</li>
+    <li><b>Enumeración.</b> Rutas, parámetros, usuarios y versiones.</li>
+    <li><b>Explotación.</b> Prueba de concepto mínima que demuestra el impacto sin dañar el sistema.</li>
+    <li><b>Escalada.</b> De acceso limitado a control, siempre dentro del alcance.</li>
+    <li><b>Informe.</b> Hallazgo, impacto, evidencia reproducible y corrección. Versión técnica y ejecutiva.</li>
+  </ol>
+
+  <h2>Contacto</h2>
+  <p>Disponible para pentest web y de red, solo con autorización por escrito. <a href="https://github.com/0xKroveth">github.com/0xKroveth</a></p>
+</main>
 <div class="bar top">
   <b>0xKROVETH-OS</b>
   <span class="dim hide">v26.12 · sesión: invitado</span>
   <span class="live sp"><i aria-hidden="true"></i><span class="hide">activo · proyectos autorizados</span></span>
+  <button type="button" id="quick">vista rápida</button>
   <button type="button" id="reboot" class="hide">reiniciar</button>
   <span id="clock" aria-label="Hora"></span>
 </div>
@@ -136,14 +192,14 @@ td{padding:9px 10px 9px 0;border-bottom:1px dashed rgba(var(--rgb),.25);vertical
 <main class="desk" id="desk">
   <nav class="icons" id="icons" aria-label="Aplicaciones"></nav>
 
-  <section class="win" id="w-leeme" data-title="leeme.txt" data-x="124" data-y="16" data-w="520" data-h="540" hidden>
+  <section class="win" id="w-leeme" data-title="leeme.txt" data-x="124" data-y="16" data-w="520" data-h="600" hidden>
     <div class="wb hero">
       <span class="tag">expediente 0X-KRV-26</span>
       <h2>0xKroveth<span class="cur" aria-hidden="true"></span></h2>
       <p>Pentester e investigador de seguridad. Encuentro, explico y ayudo a cerrar vulnerabilidades. Seguridad ofensiva web y de red con herramientas propias y reportes claros.</p>
+      <ul class="wins" aria-label="Logros"><li><b>Top 3 Chile</b>Hack The Box</li><li><b>Mythical</b>Pro Lab completado</li><li><b>Puppet</b>Pro Lab completado</li></ul>
       <dl>
         <dt>especialidad</dt><dd>explotación web · Active Directory · recon</dd>
-        <dt>campo de pruebas</dt><dd>Hack The Box</dd>
         <dt>arsenal</dt><dd>8 herramientas en Python y Rust</dd>
         <dt>condición</dt><dd>solo con autorización por escrito</dd>
       </dl>
@@ -175,11 +231,11 @@ td{padding:9px 10px 9px 0;border-bottom:1px dashed rgba(var(--rgb),.25);vertical
   </section>
 
   <section class="win" id="w-htb" data-title="writeups-htb" data-x="190" data-y="70" data-w="640" data-h="400" hidden>
-    <div class="wb"><span class="tag hot">muestra</span><h2 style="margin-top:8px">Hack The Box</h2><p class="dim">Máquinas retiradas, de la enumeración a root.</p><div id="htbl"></div></div>
+    <div class="wb"><h2>Hack The Box</h2><p class="dim">Máquinas retiradas, de la enumeración a root.</p><div id="htbl"></div></div>
   </section>
 
   <section class="win" id="w-reps" data-title="reportes.db" data-x="230" data-y="40" data-w="700" data-h="380" hidden>
-    <div class="wb"><span class="tag hot">muestra</span><h2 style="margin-top:8px">Reportes</h2>
+    <div class="wb"><h2>Reportes</h2>
       <div class="chips" role="group" aria-label="Filtrar por severidad">
         <button class="chip" type="button" data-f="all" aria-pressed="true">todas</button>
         <button class="chip" type="button" data-f="c" aria-pressed="false">crítica</button>
@@ -240,29 +296,14 @@ td{padding:9px 10px 9px 0;border-bottom:1px dashed rgba(var(--rgb),.25);vertical
   const root = document.documentElement;
 
   /* datos */
-  const tools = [
-    ['VulnHawk', 'web · escáner CLI', 'Escáner web de un solo archivo con 13 checks: SQLi ciega, XSS, SSTI, CORS y más.', 'vulnhawk'],
-    ['FuzzHawk', 'web · fuzzing', 'Fuzzer asyncio con marcador FUZZ, calibración de soft-404 y cliente HTTP propio.', 'fuzzhawk'],
-    ['ReconHawk', 'osint · dns', 'Recon DNS con resolver propio, WHOIS con referral y subdominios por crt.sh y fuerza bruta.', 'reconhawk'],
-    ['NetHawk', 'red · recon', 'Escáner de red asyncio: rangos CIDR, puertos concurrentes y fingerprint por banner.', 'nethawk'],
-    ['HoneyHawk', 'blue team · señuelo', 'Honeypot defensivo con dashboard en vivo que registra y clasifica ataques.', 'honeyhawk'],
-    ['LogHawk', 'blue team · siem', 'Analizador de logs tipo mini-SIEM: parsers de auth y web, detectores y dashboard.', 'loghawk'],
-    ['KeyHawk', 'osint · secretos', 'Cazador rápido de secretos filtrados en GitHub: detección por entropía, verificación de claves en solo lectura e informes SARIF y HTML.', 'keyhawk', 'Rust'],
-    ['ShieldHawk', 'blue team · ips', 'IPS de host para Linux, Windows y macOS: bloquea ataques, mata malware y aísla el equipo ante ransomware. Sin dependencias.', 'shieldhawk']
-  ];
-  const wus = [
-    ['Forest', 'Windows · fácil', ['AS-REP roasting', 'abuso de grupos de Exchange', 'DCSync']],
-    ['Sauna', 'Windows · fácil', ['AS-REP roasting', 'credenciales AutoLogon', 'DCSync']],
-    ['Lame', 'Linux · fácil', ['Samba usermap_script (CVE-2007-2447)']],
-    ['Blue', 'Windows · fácil', ['EternalBlue (MS17-010)']]
-  ];
+  /* las herramientas se escriben una sola vez, en la vista rápida (#plain) */
+  const tools = [...document.querySelectorAll('.pt')].map(a => [a.querySelector('h3').textContent, a.querySelector('.k').textContent, a.querySelector('.d').textContent, a.dataset.repo, a.dataset.lang]);
+  /* write-ups y reportes: mientras estén vacíos, su icono, ventana y comando no aparecen.
+     wus:  ['Máquina', 'Linux · fácil', ['paso 1', 'paso 2']]
+     reps: ['REP-01', 'objetivo', 'hallazgo', 'c|h|m|l', 'estado'] */
+  const wus = [];
   const SEV = { c: 'crítica', h: 'alta', m: 'media', l: 'baja' };
-  const reps = [
-    ['REP-01', 'Portal de acceso (laboratorio)', 'Inyección SQL ciega basada en tiempo', 'c', 'reportada'],
-    ['REP-02', 'API REST (laboratorio)', 'IDOR en /api/users/{id}', 'h', 'corregida'],
-    ['REP-03', 'Aplicación web (laboratorio)', 'XSS almacenado en comentarios', 'm', 'corregida'],
-    ['REP-04', 'Servidor web (laboratorio)', 'Cabeceras de seguridad ausentes', 'l', 'informativa']
-  ];
+  const reps = [];
   const certs = [
     ['Pro Lab Mythical', 'Hack The Box · Pro Lab · verificado en noviembre de 2026', 'completado', 0, 'https://profile.hackthebox.com/profile/01a166a1-2c68-7107-854b-708c5a07840f'],
     ['Pro Lab Puppet', 'Hack The Box · Pro Lab · verificado en noviembre de 2026', 'completado', 0, 'https://profile.hackthebox.com/profile/01a166a1-2c68-7107-854b-708c5a07840f']
@@ -278,7 +319,12 @@ td{padding:9px 10px 9px 0;border-bottom:1px dashed rgba(var(--rgb),.25);vertical
     metodo: '<path d="M4 18h5v-5h5V8h6"/><path d="M4 6h2M4 10h2"/>',
     contacto: '<rect x="3" y="5" width="18" height="14"/><path d="M3 7l9 7 9-7"/>'
   };
-  const APPS = [['leeme', 'leeme.txt'], ['sobre', 'sobre mí'], ['term', 'terminal'], ['tools', 'herramientas'], ['htb', 'write-ups'], ['reps', 'reportes'], ['certs', 'certificaciones'], ['metodo', 'método'], ['contacto', 'contacto']];
+  const APPS = [['leeme', 'leeme.txt'], ['sobre', 'sobre mí'], ['term', 'terminal'], ['tools', 'herramientas'], ['htb', 'write-ups'], ['reps', 'reportes'], ['certs', 'certificaciones'], ['metodo', 'método'], ['contacto', 'contacto']]
+    .filter(a => (a[0] !== 'htb' || wus.length) && (a[0] !== 'reps' || reps.length));
+  const isApp = k => APPS.some(a => a[0] === k);
+  const SLUG = { leeme: 'leeme', sobre: 'sobre-mi', term: 'terminal', tools: 'herramientas', htb: 'write-ups', reps: 'reportes', certs: 'certificaciones', metodo: 'metodo', contacto: 'contacto' };
+  let ready = false;
+  const setHash = s => { if (ready && !root.classList.contains('simple')) try { history.replaceState(null, '', s ? '#' + s : location.pathname + location.search); } catch (e) {} };
   const wid = k => 'w-' + k;
 
   /* gestor de ventanas */
@@ -292,9 +338,10 @@ td{padding:9px 10px 9px 0;border-bottom:1px dashed rgba(var(--rgb),.25);vertical
     activeK = k;
     Object.keys(wins).forEach(j => { wins[j].classList.toggle('on', j === k); if (taskBtn[j]) taskBtn[j].setAttribute('aria-pressed', String(j === k && !wins[j].hidden)); });
     if (wins[k]) wins[k].style.zIndex = ++z;
+    setHash(SLUG[k]);
   };
   const openWin = k => {
-    const w = wins[k]; if (!w) return;
+    const w = wins[k]; if (!w || !isApp(k)) return;
     if (w.hidden) {
       const dw = desk.clientWidth, dh = desk.clientHeight;
       const ww = Math.min(+w.dataset.w, dw - 16), hh = Math.min(+w.dataset.h, dh - 16);
@@ -310,10 +357,10 @@ td{padding:9px 10px 9px 0;border-bottom:1px dashed rgba(var(--rgb),.25);vertical
       }
     }
     focusWin(k);
-    if (k === 'term') setTimeout(() => $('tcmd').focus({ preventScroll: true }), 30);
+    if (k === 'term' && ready && !mobile()) setTimeout(() => $('tcmd').focus({ preventScroll: true }), 30);
   };
   const minimize = k => { wins[k].hidden = true; if (taskBtn[k]) taskBtn[k].setAttribute('aria-pressed', 'false'); };
-  const closeWin = k => { wins[k].hidden = true; if (taskBtn[k]) { taskBtn[k].remove(); delete taskBtn[k]; } const left = Object.keys(wins).filter(j => !wins[j].hidden).sort((a, b) => wins[b].style.zIndex - wins[a].style.zIndex)[0]; if (left) focusWin(left); };
+  const closeWin = k => { wins[k].hidden = true; if (taskBtn[k]) { taskBtn[k].remove(); delete taskBtn[k]; } const left = Object.keys(wins).filter(j => !wins[j].hidden).sort((a, b) => wins[b].style.zIndex - wins[a].style.zIndex)[0]; if (left) focusWin(left); else setHash(''); };
 
   document.querySelectorAll('.win').forEach(w => {
     const k = w.id.slice(2); wins[k] = w;
@@ -339,7 +386,7 @@ td{padding:9px 10px 9px 0;border-bottom:1px dashed rgba(var(--rgb),.25);vertical
       if (m && !mobile()) { e.preventDefault(); w.style.left = (parseFloat(w.style.left) + m[0]) + 'px'; w.style.top = Math.max(0, parseFloat(w.style.top) + m[1]) + 'px'; }
     });
   });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && activeK && !wins[activeK].hidden && $('boot').hidden && e.target.tagName !== 'INPUT') closeWin(activeK); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !root.classList.contains('simple') && activeK && !wins[activeK].hidden && $('boot').hidden && e.target.tagName !== 'INPUT') closeWin(activeK); });
 
   /* iconos y lanzador */
   const ico = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${G[k]}</svg>`;
@@ -389,15 +436,15 @@ td{padding:9px 10px 9px 0;border-bottom:1px dashed rgba(var(--rgb),.25);vertical
   const FILES = { 'leeme.txt': 'Pentester e investigador de seguridad. Encuentro, explico y ayudo a cerrar vulnerabilidades.', 'aviso.txt': 'Solo trabajo con autorización por escrito. Rompo cosas, éticamente.' };
   const hist = []; let hi = 0;
   const OUT = {
-    help: () => ['whoami  neofetch  ls  cat <archivo>  tools  htb  certs  open <app>  fosforo <sangre|rubi|ceniza>  date  clear', 'apps: ' + APPS.map(a => a[0]).join(', ')],
+    help: () => ['whoami  neofetch  ls  cat <archivo>  tools  certs  open <app>  vista  fosforo <sangre|rubi|ceniza>  date  clear', 'apps: ' + APPS.map(a => a[0]).join(', ')],
     whoami: () => ['0xKroveth · pentester e investigador de seguridad', 'especialidad: explotación web, Active Directory, recon'],
-    ls: () => [Object.keys(FILES).join('   ') + '   herramientas/   writeups/   reportes/'],
+    ls: () => [Object.keys(FILES).join('   ') + '   herramientas/' + (wus.length ? '   writeups/' : '') + (reps.length ? '   reportes/' : '')],
     tools: () => tools.map(t => t[0].padEnd(11) + t[1]),
-    htb: () => wus.map(w => w[0].padEnd(8) + w[2].join(' → ')),
+    ...(wus.length ? { htb: () => wus.map(w => w[0].padEnd(12) + w[2].join(' → ')) } : {}),
     certs: () => certs.map(c => c[0].padEnd(18) + c[2]),
     date: () => [new Date().toLocaleString('es')],
     sudo: () => ['0xk no figura en el archivo sudoers.', 'este incidente será reportado.'],
-    neofetch: () => ['  0xKROVETH-OS', '  ───────────────', '  usuario   invitado', '  núcleo    hacker 26.12', '  shell     kvsh 1.0', '  arsenal   8 herramientas (Python, Rust)', '  repos     8 públicos', '  entorno   Arch Linux', '  estado    activo · proyectos autorizados']
+    neofetch: () => ['  0xKROVETH-OS', '  ───────────────', '  usuario   invitado', '  núcleo    hacker 26.12', '  shell     kvsh 1.0', '  arsenal   8 herramientas (Python, Rust)', '  repos     8 públicos', '  htb       Top 3 Chile · 2 Pro Labs', '  entorno   Arch Linux', '  estado    activo · proyectos autorizados']
   };
   const run = raw => {
     const c = raw.trim(); echo(c); if (!c) return;
@@ -405,7 +452,8 @@ td{padding:9px 10px 9px 0;border-bottom:1px dashed rgba(var(--rgb),.25);vertical
     const [cmd, ...a] = c.split(/\s+/); const k = cmd.toLowerCase(), a0 = (a[0] || '').toLowerCase();
     if (k === 'clear') { tout.textContent = ''; return; }
     if (k === 'cat') { const f = FILES[a0]; line(f || 'cat: archivo no encontrado', f ? '' : 'dim'); return; }
-    if (k === 'open') { if (wins[a0] || APPS.some(x => x[0] === a0)) { openWin(a0); line('abriendo ' + a0 + '…', 'dim'); } else line('uso: open <' + APPS.map(x => x[0]).join('|') + '>', 'dim'); return; }
+    if (k === 'open') { if (isApp(a0)) { openWin(a0); line('abriendo ' + a0 + '…', 'dim'); } else line('uso: open <' + APPS.map(x => x[0]).join('|') + '>', 'dim'); return; }
+    if (k === 'vista') { location.hash = 'vista-rapida'; return; }
     if (k === 'fosforo') { if (['sangre', 'rubi', 'ceniza'].includes(a0)) { setPh(a0); line('fósforo: ' + a0); } else line('uso: fosforo <sangre|rubi|ceniza>', 'dim'); return; }
     if (OUT[k]) OUT[k]().forEach(s => line(s)); else line(k + ': comando no encontrado. Escribe help.', 'dim');
   };
@@ -416,7 +464,7 @@ td{padding:9px 10px 9px 0;border-bottom:1px dashed rgba(var(--rgb),.25);vertical
   tcmd.addEventListener('keydown', e => {
     if (e.key === 'ArrowUp' && hist.length) { e.preventDefault(); hi = Math.max(0, hi - 1); tcmd.value = hist[hi]; }
     else if (e.key === 'ArrowDown' && hist.length) { e.preventDefault(); hi = Math.min(hist.length, hi + 1); tcmd.value = hist[hi] || ''; }
-    else if (e.key === 'Tab') { const v = tcmd.value.toLowerCase(), all = Object.keys(OUT).concat(['clear', 'cat', 'open', 'fosforo']); if (v && !v.includes(' ')) { const m = all.filter(x => x.startsWith(v)); if (m.length === 1) { e.preventDefault(); tcmd.value = m[0] + ' '; } } }
+    else if (e.key === 'Tab') { const v = tcmd.value.toLowerCase(), all = Object.keys(OUT).concat(['clear', 'cat', 'open', 'fosforo', 'vista']); if (v && !v.includes(' ')) { const m = all.filter(x => x.startsWith(v)); if (m.length === 1) { e.preventDefault(); tcmd.value = m[0] + ' '; } } }
   });
   $('w-term').addEventListener('click', e => { if (!getSelection().toString() && !e.target.closest('.wh')) tcmd.focus({ preventScroll: true }); });
 
@@ -433,7 +481,7 @@ td{padding:9px 10px 9px 0;border-bottom:1px dashed rgba(var(--rgb),.25);vertical
 
   /* arranque opcional */
   const boot = $('boot');
-  const LOG = ['0xKROVETH-OS v26.12', 'comprobando memoria ............ ok', 'montando /herramientas ......... ok (6)', 'montando /writeups ............. ok (4)', 'cargando módulo de reportes .... ok', 'iniciando red .................. aislada', 'verificando autorización ....... requerida', 'sesión: invitado', '', 'listo.'];
+  const LOG = ['0xKROVETH-OS v26.12', 'comprobando memoria ............ ok', 'montando /herramientas ......... ok (' + tools.length + ')', 'montando /certificaciones ...... ok (' + certs.length + ')', 'iniciando red .................. aislada', 'verificando autorización ....... requerida', 'sesión: invitado', '', 'listo.'];
   const doBoot = () => {
     if (reduce) return;
     boot.hidden = false; boot.textContent = '';
@@ -446,9 +494,22 @@ td{padding:9px 10px 9px 0;border-bottom:1px dashed rgba(var(--rgb),.25);vertical
   $('reboot').addEventListener('click', doBoot);
 
   /* estado inicial: ventanas abiertas y completas */
-  openWin('leeme');
-  if (!mobile()) openWin('term');
-  focusWin('leeme');
+  const start = k => {
+    openWin('leeme');
+    if (k && k !== 'leeme') openWin(k);
+    else { if (!mobile()) openWin('term'); focusWin('leeme'); }
+  };
+  const route = () => {
+    const s = location.hash.slice(1), simple = s === 'vista-rapida', was = root.classList.contains('simple');
+    root.classList.toggle('simple', simple);
+    if (simple) { if (!was) { scrollTo(0, 0); $('plain-h').focus({ preventScroll: true }); } return; }
+    const k = Object.keys(SLUG).find(j => SLUG[j] === s && isApp(j));
+    if (Object.values(wins).every(w => w.hidden)) start(k); else if (k) openWin(k);
+  };
+  $('quick').addEventListener('click', () => { location.hash = 'vista-rapida'; });
+  addEventListener('hashchange', route);
+  route();
+  ready = true;
 }
 </script>
 </body>
