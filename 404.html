@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>404 · 0xKroveth</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#090406">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23090406'/%3E%3Cpath d='M7 10l7 6-7 6M17 23h9' fill='none' stroke='%23ff2e3f' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#090406;--fg:#ff2e3f;--dim:#c4616b;--hot:#ffd9d9;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 ui-monospace,"JetBrains Mono",Consolas,monospace;display:grid;place-items:center;padding:24px;background-image:radial-gradient(circle,rgba(255,46,63,.16) 1px,transparent 1.5px);background-size:28px 28px}
+.w{width:min(560px,100%);border:1px solid var(--fg);background:#10080b;box-shadow:0 0 26px rgba(255,46,63,.22)}
+.h{padding:8px 14px;background:rgba(255,46,63,.2);border-bottom:1px solid var(--fg);font-size:18px}
+.b{padding:24px 22px}
+h1{font-size:clamp(64px,16vw,110px);line-height:1;margin:0 0 8px;text-shadow:0 0 14px rgba(255,46,63,.6)}
+p{margin:0 0 14px}
+.d{color:var(--dim)}
+.p{color:var(--hot)}
+a{display:inline-block;color:var(--fg);border:1px solid var(--fg);padding:9px 18px;text-decoration:none;font-weight:700;min-height:40px}
+a:hover,a:focus-visible{background:var(--fg);color:var(--bg);outline:none}
+</style>
+</head>
+<body>
+<main class="w">
+  <div class="h">error.log</div>
+  <div class="b">
+    <h1>404</h1>
+    <p><span class="p">0xk@os:~$</span> cat <span id="p">esta-ruta</span></p>
+    <p class="d">cat: no existe el archivo. Esta ruta no está en el sistema.</p>
+    <a href="/">volver al escritorio</a>
+  </div>
+</main>
+<script>
+try { document.getElementById('p').textContent = location.pathname.replace(/^\//, '') || 'esta-ruta'; } catch (e) {}
+</script>
+</body>
+</html>
